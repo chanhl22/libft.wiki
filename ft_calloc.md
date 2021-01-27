@@ -15,7 +15,7 @@
  14 
  15 void    *ft_calloc(size_t count, size_t size)
  16 {
- 17     void *prt; //포인터 변수 선언 (리턴값이 void형이라서 void로 선언)
+ 17     void *ptr; //포인터 변수 선언 (리턴값이 void형이라서 void로 선언)
  18 
  19     ptr = (void*)malloc(size * count); //동적 할당, size크기의 변수를 count개 저장할 수 있는 공간 할당
  20     if (ptr == NULL)
