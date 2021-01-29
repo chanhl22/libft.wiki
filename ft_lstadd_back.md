@@ -29,6 +29,6 @@
  28     }
  29 }
 ```
-lst != NULL과 *lst != NULL???  
+### lst != NULL과 *lst != NULL???  
 lst != NULL 	: 리스트조차 없는 상태  
 *lst != NULL	: 연결리스트를 담을 수 있는 빈 변수만 있는 상태  
