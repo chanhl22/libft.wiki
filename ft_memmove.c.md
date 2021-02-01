@@ -2,30 +2,44 @@
   1 /* ************************************************************************** */
   2 /*                                                                            */
   3 /*                                                        :::      ::::::::   */
-  4 /*   ft_memcmp.c                                        :+:      :+:    :+:   */
+  4 /*   ft_memmove.c                                       :+:      :+:    :+:   */
   5 /*                                                    +:+ +:+         +:+     */
   6 /*   By: chanhlee <chanhlee@student.42seoul.>       +#+  +:+       +#+        */
   7 /*                                                +#+#+#+#+#+   +#+           */
-  8 /*   Created: 2021/01/16 16:00:18 by chanhlee          #+#    #+#             */
-  9 /*   Updated: 2021/01/16 16:00:22 by chanhlee         ###   ########.fr       */
+  8 /*   Created: 2021/01/14 17:06:43 by chanhlee          #+#    #+#             */
+  9 /*   Updated: 2021/02/01 21:45:26 by chanhlee         ###   ########.fr       */
  10 /*                                                                            */
  11 /* ************************************************************************** */
  12 
- 13 int ft_memcmp(const void *ptr1, const void *ptr2, size_t n)
- 14 {
- 15     unsigned char   *prt_srt1;
- 16     unsigned char   *prt_str2;
- 17     size_t          i;
- 18 
- 19     ptr_str1 = (unsigned char*)ptr1;
- 20     ptr_srt2 = (unsigned char*)ptr2;
- 21     i = 0;
- 22     while (i < n) //n만큼 전부 비교함
- 23     {
- 24         if (ptr_str1[i] != ptr_str2[i])  //만약에 값이 같지 않다면
- 25             return (ptr_str1[i] - ptr_str2[i]); //str1에서 str2를 뺀 값을 반환한다. str1이 크면 양수 작으면 음수
- 26         i++;
- 27     }
- 28     return (0); //동일하다면 0이 반환된다.
- 29 }
+ 13 #include "libft.h"                                                                        
+ 14 void    *ft_memmove(void *dest, const void *src, size_t len)
+ 15 {
+ 16     unsigned char   *dest_ptr;
+ 17     unsigned char   *src_ptr;
+ 18     size_t          i;
+ 19     
+ 20     if (!dest && !src)
+ 21         return (NULL);
+ 22     dest_ptr = (unsigned char*)dest;
+ 23     src_ptr = (unsigned char*)src;
+ 24     if (dest <= src)  //src 의 주소가 dest 보다 큰 값이면, src 의 처음 부터 count 만큼 dest 에 복사한다.
+ 25     {
+ 26         i = 0;
+ 27         while (i < len)
+ 28         {
+ 29             dest_ptr[i] = src_ptr[i];
+ 30             i++;
+ 31         }   
+ 32     }   
+ 33     else //src의 주소가 dest 보다 작은 값이면, src 의 마지막 데이터부터 한바이트씩 dest의 마지막 바이트부터 순서대로 복사한다.
+ 34     {
+ 35         while (len > 0)
+ 36         {
+ 37             dest_ptr[len - 1] = src_ptr[len - 1];
+ 38             len--;
+ 39         }   
+ 40     }   
+ 41     return (dest);
+ 42 }
 ```
+오버랩을 방지하기 위해서 주소가 클때 작을때 나눠준다.
