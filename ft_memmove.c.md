@@ -43,3 +43,52 @@
  42 }
 ```
 오버랩을 방지하기 위해서 주소가 클때 작을때 나눠준다.
+
+```
+  1 /* ************************************************************************** */
+  2 /*                                                                            */
+  3 /*                                                        :::      ::::::::   */
+  4 /*   ft_memmove.c                                       :+:      :+:    :+:   */
+  5 /*                                                    +:+ +:+         +:+     */
+  6 /*   By: chanhlee <chanhlee@student.42seoul.>       +#+  +:+       +#+        */
+  1 /* ************************************************************************** */
+  2 /*                                                                            */
+  3 /*                                                        :::      ::::::::   */
+  4 /*   ft_memmove.c                                       :+:      :+:    :+:   */
+  5 /*                                                    +:+ +:+         +:+     */
+  6 /*   By: chanhlee <chanhlee@student.42seoul.>       +#+  +:+       +#+        */
+  7 /*                                                +#+#+#+#+#+   +#+           */
+  8 /*   Created: 2021/01/14 17:06:43 by chanhlee          #+#    #+#             */
+  9 /*   Updated: 2021/02/01 22:04:21 by chanhlee         ###   ########.fr       */
+ 10 /*                                                                            */
+ 11 /* ************************************************************************** */
+ 12 
+ 13 #include "libft.h"
+ 14 
+ 15 void    *ft_memmove(void *dest, const void *src, size_t len)
+ 16 {
+ 17     size_t          i;
+ 18 
+ 19     if (!dest && !src)
+ 20         return (NULL);
+ 21     if (dest <= src)
+ 22     {
+ 23         i = 0;
+ 24         while (i < len)
+ 25         {
+ 26             ((unsigned char*)dest)[i] = ((unsigned char*)src)[i];                         
+ 27 i++;
+ 28 }
+ 29     }
+ 30     else
+ 31     {
+ 32 while (len > 0)
+ 33 {
+ 34 ((unsigned char*)dest)[len - 1] = ((unsigned char*)src)[len - 1];
+ 35 len--;
+ 36 }
+ 37     }
+ 38     return (dest);
+ 39 }
+```
+ ((unsigned char*)dest)[i] = ((unsigned char*)src)[i]; 포인터 주소값을 형변환 해야하므로 ()로 우선순위를 바꿔줌
