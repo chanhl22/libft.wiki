@@ -18,7 +18,7 @@
  17     unsigned char   *src_ptr;
  18     size_t          i;
  19     
- 20     if (!dest && !src)
+ 20     if (!dest && !src) //NULL이 아닌 같은 포인터로 들어온 dest와 src의 경우에도 dest를 안전하게 리턴하기 때문에 둘 다 NULL로 같을 경우에도 안전하게 dest인 NULL을 리턴하기 위함이 아닌가 생각합니다…
  21         return (NULL);
  22     dest_ptr = (unsigned char*)dest;
  23     src_ptr = (unsigned char*)src;
