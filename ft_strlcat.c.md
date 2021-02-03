@@ -24,7 +24,8 @@
  23     d_len = ft_strlen(dst); // ''
  24     if (size == 0) //size가 0이면 strlen(src) + size 를 반환해야한다.
  25         return (s_len); //그래서 s_len만 반환
- 26     while (src[i] != '\0' && d_len + i < size - 1) //src에 데이터가 있고, d_len가 size보다 작아야하는데 여기서 size는 dst 길이 + 붙일 데이터 길이 + NULL이므로 NULL이 포함되어 있다. NULL을 제외해준다.
+ 26     while (src[i] != '\0' && d_len + i < size - 1) //src에 데이터가 있고, d_len가 size보다 작아야하는데 
+여기서 size는 dst 길이 + 붙일 데이터 길이 + NULL이므로 NULL이 포함되어 있다. NULL을 제외해준다.
  27     {
  28         dst[d_len + i] = src[i];
  29         i++;
