@@ -23,7 +23,8 @@
  22     if (!(ptr = (char*)malloc(sizeof(*s) * (len + 1)))) //복사해줄 새로운 메모리를 할당해줌, 만들어진 문자열이 null이라면 null반환
  23         return (NULL);
  24     i = 0;
- 25     if (start < (unsigned int)len) //src의 길이보다 start값이 더 클 경우 return (NULL)이 아니고 return (ft_strdup("")); 이런식으로 빈 문자열을 리턴해줘야합니다
+ 25     if (start < (unsigned int)len) //src의 길이보다 start값이 더 클 경우 return 
+(NULL)이 아니고 return (ft_strdup("")); 이런식으로 빈 문자열을 리턴해줘야합니다
  26     {
  27         while (i < len) //자를 길이보다 작을때
  28         {
