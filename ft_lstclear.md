@@ -17,7 +17,7 @@
  16 {
  17     t_list *tmp;
  18 
- 19     if (!del || lst) // lst 나 del 이 비어있을 경우, 함수를 종료함.
+ 19     if (!del || !lst) // lst 나 del 이 비어있을 경우, 함수를 종료함.
  20         return ;
  21     while (*lst)  //주어진 요소부터 반복하면서 모든 요소를 삭제함.
  22     {
