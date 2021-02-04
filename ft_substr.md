@@ -1,6 +1,5 @@
 ```
- 13 #include "libft.h"
- 14 #include <stdio.h>
+ 14 #include "libft.h"
  15 
  16 char    *ft_substr(char const *s, unsigned int start, size_t len)
  17 {
