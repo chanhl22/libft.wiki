@@ -1,38 +1,32 @@
 ```
-  1 /* ************************************************************************** */
-  2 /*                                                                            */
-  3 /*                                                        :::      ::::::::   */
-  4 /*   ft_substr.c                                        :+:      :+:    :+:   */
-  5 /*                                                    +:+ +:+         +:+     */
-  6 /*   By: chanhlee <chanhlee@student.42seoul.>       +#+  +:+       +#+        */
-  7 /*                                                +#+#+#+#+#+   +#+           */
-  8 /*   Created: 2021/01/22 20:40:36 by chanhlee          #+#    #+#             */
-  9 /*   Updated: 2021/01/27 15:11:08 by chanhlee         ###   ########.fr       */
- 10 /*                                                                            */
- 11 /* ************************************************************************** */
- 12 
  13 #include "libft.h"
- 14 
- 15 char    *ft_substr(char const *s, unsigned int start, size_t len)
- 16 {
- 17     size_t  i;
- 18     char    *ptr;
- 19 
- 20     if (s == NULL) //하위문자열이 null이라면 null반환
- 21         return (NULL);
- 22     if (!(ptr = (char*)malloc(sizeof(*s) * (len + 1)))) //복사해줄 새로운 메모리를 할당해줌, 만들어진 문자열이 null이라면 null반환
+ 14 #include <stdio.h>
+ 15 
+ 16 char    *ft_substr(char const *s, unsigned int start, size_t len)
+ 17 {
+ 18     size_t  i;
+ 19     size_t  j;
+ 20     char    *ptr;
+ 21 
+ 22     if (s == NULL) //하위문자열이 null이라면 null반환
  23         return (NULL);
- 24     i = 0;
- 25     if (start < (unsigned int)len) //src의 길이보다 start값이 더 클 경우 return 
-(NULL)이 아니고 return (ft_strdup("")); 이런식으로 빈 문자열을 리턴해줘야합니다
- 26     {
- 27         while (i < len) //자를 길이보다 작을때
- 28         {
- 29             ptr[i] = s[start + i]; //새로 할당한 메모리에 시작 인덱스부터 복사해준다
- 30             i++;
- 31         }
- 32     }                                                                                     
- 33     ptr[i] = '\0'; //마지막에 널 추가
- 34     return (ptr); //포인터 반환
- 35 }
+ 24     if (!(ptr = (char*)malloc(sizeof(*s) * (len + 1)))) ////복사해줄 새로운 메모리를 할당해줌, 만들어진 문자열이 null이라면 null반환
+ 25         return (NULL);
+ 26     i = 0;
+ 27     j = 0;
+ 28     while (s[i] != '\0') //우선 s문자열을 끝까지 확인한다.
+ 29     {
+ 30         if (j < len && i >= start) //2가지 조건을 만족시켜야함
+        1. len만큼 문자열을 반환(마지막에 \0을 붙이는데 붙이기전에 크기를 맞춰줘야한다.
+        2. start가 문자열보다 클때를 생각해줘야한다.
+           만약 start가 더 크다면 반복문으로 들어가지 않는다.
+ 31         {
+ 32             ptr[j] = s[i];  //복사해준다.
+ 33             j++;  //변수를 증가시키는데 반환할 총 크기이다.
+ 34         }
+ 35         i++;
+ 36     }
+ 37     ptr[j] = '\0'; //마지막에 널 추가
+ 38     return (ptr); //포인터 반환
+ 39 }
 ```
